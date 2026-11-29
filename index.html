@@ -52,56 +52,72 @@
     #turn-info { font-size:1.05rem; font-weight:700; }
     #turn-info .p1 { color:var(--p1); }
     #turn-info .p2 { color:var(--p2); }
-    #board-frame { position:relative; max-width:800px; margin:0 auto; padding:10px; border-radius:18px; background:linear-gradient(180deg,#243d60 0%,#1a2c44 24%,#101c2c 100%); border:1px solid rgba(130,160,255,.25); box-shadow:inset 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.35); overflow:hidden; }
-    #board-frame::before,#board-frame::after { content:''; position:absolute; width:18px; height:18px; border:2px solid var(--gold); opacity:.45; pointer-events:none; z-index:4; }
+    #board-frame { position:relative; max-width:800px; margin:0 auto; padding:10px; border-radius:22px; background:linear-gradient(180deg,#b9e8ff 0%,#daf2ff 45%,#f4fbff 100%); border:1px solid rgba(255,255,255,.9); box-shadow:0 16px 44px rgba(38,86,140,.28),inset 0 1px rgba(255,255,255,.9); overflow:hidden; }
+    #board-frame::before,#board-frame::after { content:''; position:absolute; width:18px; height:18px; border:2px solid rgba(255,255,255,.9); opacity:.75; pointer-events:none; z-index:4; }
     #board-frame::before { top:6px; left:6px; border-right:0; border-bottom:0; border-radius:8px 0 0 0; }
     #board-frame::after { bottom:6px; right:6px; border-left:0; border-top:0; border-radius:0 0 8px 0; }
-    .world-horizon { position:relative; height:36px; overflow:hidden; border-radius:10px 10px 0 0; background:linear-gradient(180deg,#2b4b73 0%,#55758d 42%,#2f4a37 100%); border-bottom:1px solid rgba(255,215,106,.18); }
-    .world-horizon .sun { position:absolute; top:4px; right:14%; width:24px; height:24px; border-radius:50%; background:radial-gradient(circle,#fff0bd 0 28%,#ffb35c 64%,transparent 72%); box-shadow:0 0 22px rgba(255,190,100,.55); animation:sunPulse 6s ease-in-out infinite; }
-    .world-horizon .ridge { position:absolute; left:-4%; right:-4%; bottom:-8px; height:28px; background:linear-gradient(180deg,#2c4a52,#1b2f36); clip-path:polygon(0 100%,0 62%,8% 38%,15% 62%,25% 20%,33% 60%,42% 32%,52% 70%,63% 26%,72% 58%,82% 16%,91% 55%,100% 36%,100% 100%); }
-    .world-horizon .ridge.near { bottom:-4px; height:19px; background:linear-gradient(180deg,#1e3a2b,#14261e); clip-path:polygon(0 100%,0 58%,10% 30%,20% 66%,31% 24%,43% 64%,55% 30%,67% 70%,78% 26%,89% 62%,100% 34%,100% 100%); }
-    .world-horizon .label { position:absolute; left:10px; bottom:5px; z-index:2; font-size:.58rem; letter-spacing:2px; text-transform:uppercase; color:rgba(238,241,255,.65); }
-    @keyframes sunPulse { 50% { box-shadow:0 0 30px rgba(255,215,106,.8); transform:scale(1.08); } }
-    #board-wrap { position:relative; border-radius:12px; overflow:hidden; }
-    #board { display:grid; grid-template-columns:repeat(16,minmax(24px,1fr)); gap:2px; padding:8px; background:#0d1b18; border:1px solid rgba(0,0,0,.6); border-radius:12px; box-shadow:inset 0 0 30px rgba(0,0,0,.55); }
-    .cell { aspect-ratio:1; border:1px solid rgba(255,255,255,.035); border-radius:4px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; cursor:default; user-select:none; transition:background .12s,box-shadow .12s; }
-    .cell::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.72; }
-    .cell.tile-b { box-shadow:inset 0 0 0 999px rgba(3,8,14,.08); }
-    .cell.terr-grass { background:linear-gradient(145deg,#1d3b2b,#162e23); }
-    .cell.terr-grass::before { background:radial-gradient(circle at 24% 72%,rgba(126,214,142,.45) 0 1px,transparent 2px),radial-gradient(circle at 68% 34%,rgba(126,214,142,.3) 0 1px,transparent 2px),linear-gradient(115deg,transparent 46%,rgba(126,214,142,.22) 47% 49%,transparent 50%); }
-    .cell.terr-forest { background:linear-gradient(145deg,#173825,#102a1c); }
-    .cell.terr-forest::before { background:radial-gradient(circle at 32% 66%,rgba(49,122,72,.85) 0 18%,transparent 20%),radial-gradient(circle at 66% 40%,rgba(36,96,60,.8) 0 16%,transparent 18%),linear-gradient(90deg,transparent 31%,rgba(90,66,42,.7) 32% 34%,transparent 35%,transparent 65%,rgba(90,66,42,.6) 66% 68%,transparent 69%); }
-    .cell.terr-stone { background:linear-gradient(145deg,#27343c,#1a262d); }
-    .cell.terr-stone::before { background:radial-gradient(ellipse at 50% 54%,#59646e 0 21%,rgba(89,100,110,.28) 23% 32%,transparent 34%); }
-    .cell.terr-flower { background:linear-gradient(145deg,#203b2b,#172f23); }
-    .cell.terr-flower::before { background:radial-gradient(circle at 30% 34%,rgba(255,154,190,.85) 0 2px,transparent 3px),radial-gradient(circle at 64% 62%,rgba(255,215,106,.8) 0 1.5px,transparent 3px),radial-gradient(circle at 75% 28%,rgba(126,214,142,.4) 0 1px,transparent 2px); }
-    .cell.terr-water { background:linear-gradient(145deg,#17485c,#103342); }
-    .cell.terr-water::before { background:radial-gradient(ellipse at 30% 35%,transparent 0 36%,rgba(140,226,255,.22) 38% 41%,transparent 43%),radial-gradient(ellipse at 70% 68%,transparent 0 26%,rgba(140,226,255,.18) 28% 31%,transparent 33%); animation:ripple 3.4s ease-in-out infinite alternate; }
-    .cell.terr-shore { background:linear-gradient(145deg,#4a4430,#332f24); }
-    .cell.terr-shore::before { background:radial-gradient(circle at 26% 30%,rgba(255,226,160,.35) 0 1px,transparent 2px),radial-gradient(circle at 68% 64%,rgba(255,226,160,.3) 0 1px,transparent 2px); }
-    .cell.terr-path { background:linear-gradient(145deg,#44392c,#2f281f); }
-    .cell.terr-path::before { background:radial-gradient(circle at 32% 58%,rgba(214,183,128,.3) 0 1px,transparent 2px),radial-gradient(circle at 72% 32%,rgba(214,183,128,.24) 0 1px,transparent 2px); }
-    .cell.terr-mound { background:radial-gradient(circle at 50% 50%,#4a3a28,#2b241c 76%); }
-    .cell.terr-mound::before { background:radial-gradient(circle at 50% 50%,transparent 0 14%,rgba(255,215,106,.22) 16% 19%,transparent 21%),radial-gradient(circle at 50% 50%,transparent 0 28%,rgba(255,215,106,.14) 30% 33%,transparent 35%); }
-    @keyframes ripple { to { transform:scale(1.12); opacity:.45; } }
-    #world-fx { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; border-radius:12px; }
-    #world-fx::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 18% 78%,rgba(110,231,168,.12),transparent 42%),radial-gradient(ellipse at 82% 20%,rgba(255,179,92,.1),transparent 40%); animation:mistDrift 12s ease-in-out infinite alternate; }
-    #world-fx::after { content:''; position:absolute; inset:0; background:linear-gradient(115deg,transparent 40%,rgba(255,245,200,.045) 48%,transparent 56%); animation:sunSweep 9s linear infinite; }
-    .spore { position:absolute; width:4px; height:4px; border-radius:50%; background:rgba(255,232,154,.9); box-shadow:0 0 7px rgba(255,215,106,.75); opacity:0; animation:sporeDrift linear infinite; }
-    .spore.leaf { width:6px; height:3px; border-radius:0 70% 0 70%; background:rgba(126,214,142,.75); box-shadow:none; }
-    @keyframes sporeDrift { 0% { transform:translate3d(-12px,14px,0) scale(.7); opacity:0; } 12% { opacity:.85; } 88% { opacity:.5; } 100% { transform:translate3d(26px,-26px,0) scale(1.1); opacity:0; } }
+    .world-horizon { position:relative; height:44px; overflow:hidden; border-radius:12px 12px 0 0; background:linear-gradient(180deg,#75cdff 0%,#b3e6ff 58%,#eaf9ff 100%); border-bottom:1px solid rgba(255,255,255,.85); }
+    .world-horizon::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 12% 70%,rgba(255,255,255,.9) 0 24%,transparent 26%),radial-gradient(ellipse at 38% 82%,rgba(255,255,255,.75) 0 18%,transparent 20%),radial-gradient(ellipse at 70% 72%,rgba(255,255,255,.8) 0 22%,transparent 24%); animation:cloudDrift 16s ease-in-out infinite alternate; }
+    .world-horizon .sun { position:absolute; top:6px; right:12%; width:30px; height:30px; border-radius:50%; background:radial-gradient(circle,#fff8c9 0 30%,#ffd166 65%,transparent 72%); box-shadow:0 0 24px rgba(255,209,102,.85); animation:sunPulse 6s ease-in-out infinite; }
+    .world-horizon .ridge { position:absolute; left:-4%; right:-4%; bottom:-10px; height:30px; background:linear-gradient(180deg,#9b8ae8,#5f51b4); clip-path:polygon(0 100%,0 58%,9% 28%,18% 64%,28% 18%,39% 60%,50% 26%,61% 68%,72% 20%,82% 60%,92% 30%,100% 62%,100% 100%); }
+    .world-horizon .ridge.near { bottom:-5px; height:21px; background:linear-gradient(180deg,#74d486,#3e9c63); clip-path:polygon(0 100%,0 56%,11% 24%,23% 66%,35% 22%,48% 64%,60% 26%,73% 68%,85% 24%,100% 58%,100% 100%); }
+    .world-horizon .label { position:absolute; left:10px; bottom:5px; z-index:2; font-size:.58rem; letter-spacing:2px; text-transform:uppercase; font-weight:800; color:#2d5d7a; }
+    @keyframes sunPulse { 50% { box-shadow:0 0 32px rgba(255,209,102,1); transform:scale(1.08); } }
+    @keyframes cloudDrift { to { transform:translateX(4%); opacity:.7; } }
+    #board-wrap { position:relative; border-radius:16px; overflow:hidden; background:linear-gradient(180deg,#8fd8ff,#dff5ff); }
+    #board { display:grid; grid-template-columns:repeat(16,minmax(24px,1fr)); gap:3px; padding:9px; background:linear-gradient(160deg,#8fd8ff 0%,#cbefff 45%,#f0fbff 100%); border:1px solid rgba(255,255,255,.85); border-radius:16px; box-shadow:inset 0 2px 10px rgba(255,255,255,.75); }
+    .cell { aspect-ratio:1; border:1px solid rgba(255,255,255,.38); border-radius:7px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; cursor:default; user-select:none; box-shadow:0 2px 0 rgba(20,60,50,.16),0 5px 9px rgba(24,80,120,.15); transition:background .12s,box-shadow .12s; }
+    .cell::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.78; }
+    .cell.tile-b::before { opacity:.92; }
+    .cell.edge { border-bottom:3px solid rgba(20,60,50,.3); box-shadow:0 4px 0 rgba(20,60,50,.2),0 9px 14px rgba(24,80,120,.24); }
+    .cell.terr-meadow { background:linear-gradient(145deg,#8ce681,#4fbd6a); }
+    .cell.terr-meadow::before { background:radial-gradient(circle at 24% 72%,rgba(255,255,255,.45) 0 1px,transparent 2px),radial-gradient(circle at 68% 34%,rgba(255,255,255,.32) 0 1px,transparent 2px),linear-gradient(115deg,transparent 46%,rgba(255,255,255,.22) 47% 49%,transparent 50%); }
+    .cell.terr-meadowFlower { background:linear-gradient(145deg,#a5f090,#57c56e); }
+    .cell.terr-meadowFlower::before { background:radial-gradient(circle at 30% 34%,#fff1a8 0 2px,transparent 3px),radial-gradient(circle at 64% 62%,#ff9fc4 0 2px,transparent 3px),radial-gradient(circle at 76% 26%,#fff 0 1.5px,transparent 2px); }
+    .cell.terr-meadowStone { background:linear-gradient(145deg,#79d973,#48ae62); }
+    .cell.terr-meadowStone::before { background:radial-gradient(ellipse at 50% 55%,#8fa79a 0 18%,rgba(143,167,154,.25) 20% 28%,transparent 30%); }
+    .cell.terr-magma { background:linear-gradient(145deg,#ffad63,#e4553c); }
+    .cell.terr-magma::before { background:linear-gradient(120deg,transparent 44%,rgba(255,240,150,.85) 46% 49%,transparent 51%),radial-gradient(circle at 74% 30%,rgba(255,236,150,.8) 0 1.5px,transparent 3px); }
+    .cell.terr-obsidian { background:linear-gradient(145deg,#5d3b4d,#332334); }
+    .cell.terr-obsidian::before { background:radial-gradient(ellipse at 50% 55%,#8a5f78 0 20%,rgba(138,95,120,.3) 22% 30%,transparent 32%),linear-gradient(120deg,transparent 47%,rgba(255,126,74,.7) 48% 50%,transparent 51%); }
+    .cell.terr-ice { background:linear-gradient(145deg,#c9f4ff,#79cbe9); }
+    .cell.terr-ice::before { background:linear-gradient(125deg,transparent 45%,rgba(255,255,255,.75) 46% 48%,transparent 49%),radial-gradient(circle at 68% 70%,rgba(255,255,255,.65) 0 1.5px,transparent 3px); }
+    .cell.terr-iceSpark { background:linear-gradient(145deg,#e2faff,#8fd8f0); }
+    .cell.terr-iceSpark::before { background:radial-gradient(circle at 32% 36%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 62%,rgba(255,255,255,.9) 0 1.5px,transparent 3px); }
+    .cell.terr-candy { background:linear-gradient(145deg,#ffd0e3,#f48fba); }
+    .cell.terr-candy::before { background:radial-gradient(circle at 28% 36%,rgba(255,255,255,.85) 0 1.5px,transparent 2px),radial-gradient(circle at 66% 66%,rgba(126,85,190,.6) 0 1.5px,transparent 2px),radial-gradient(circle at 78% 26%,rgba(255,224,102,.8) 0 1px,transparent 2px); }
+    .cell.terr-candyPurple { background:linear-gradient(145deg,#e6b6ff,#b47de3); }
+    .cell.terr-candyPurple::before { background:radial-gradient(circle at 34% 40%,rgba(255,255,255,.85) 0 1.5px,transparent 2px),radial-gradient(circle at 68% 64%,rgba(255,209,102,.7) 0 1px,transparent 2px); }
+    .cell.terr-cloud { background:linear-gradient(145deg,#fbfeff,#dcefff); border-color:rgba(255,255,255,.9); box-shadow:none; }
+    .cell.terr-cloud::before { background:radial-gradient(ellipse at 30% 42%,rgba(255,255,255,.95) 0 34%,transparent 37%),radial-gradient(ellipse at 72% 66%,rgba(255,255,255,.85) 0 30%,transparent 33%); opacity:.95; }
+    .cell.terr-bridge { background:linear-gradient(145deg,#dfa463,#a96b3c); border-color:rgba(255,235,190,.7); }
+    .cell.terr-bridge::before { background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 9px),radial-gradient(circle at 26% 30%,rgba(92,52,28,.55) 0 1px,transparent 2px),radial-gradient(circle at 74% 70%,rgba(92,52,28,.55) 0 1px,transparent 2px); }
+    .cell.terr-portal { background:radial-gradient(circle,#e6c8ff 0 22%,#8a5ce0 25% 40%,#41267e 44% 100%); border-color:rgba(255,255,255,.8); }
+    .cell.terr-portal::before { background:radial-gradient(circle,transparent 0 20%,rgba(255,255,255,.9) 22% 26%,transparent 28%),radial-gradient(circle,rgba(255,215,106,.8) 0 8%,transparent 10%); animation:portalSpin 7s linear infinite; }
+    @keyframes portalSpin { to { transform:rotate(360deg); } }
+    #world-fx { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; border-radius:16px; }
+    #world-fx::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 18% 78%,rgba(255,255,255,.5),transparent 40%),radial-gradient(ellipse at 82% 20%,rgba(255,236,180,.32),transparent 40%); animation:mistDrift 12s ease-in-out infinite alternate; }
+    #world-fx::after { content:''; position:absolute; inset:0; background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 48%,transparent 56%); animation:sunSweep 9s linear infinite; }
+    .cloud { position:absolute; width:86px; height:22px; border-radius:999px; background:rgba(255,255,255,.62); filter:blur(1px); box-shadow:0 6px 14px rgba(93,154,196,.16); opacity:.5; animation:cloudFloat linear infinite; }
+    .cloud::before,.cloud::after { content:''; position:absolute; border-radius:50%; background:inherit; }
+    .cloud::before { width:38px; height:38px; left:14px; top:-19px; }
+    .cloud::after { width:54px; height:54px; right:10px; top:-27px; }
+    @keyframes cloudFloat { from { transform:translateX(-18%); } to { transform:translateX(115%); } }
+    .spore { position:absolute; width:4px; height:4px; border-radius:50%; background:rgba(255,248,190,.95); box-shadow:0 0 8px rgba(255,215,106,.9); opacity:0; animation:sporeDrift linear infinite; }
+    .spore.star { width:5px; height:5px; background:#fff; border-radius:0; clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+    @keyframes sporeDrift { 0% { transform:translate3d(-12px,14px,0) scale(.7); opacity:0; } 12% { opacity:.9; } 88% { opacity:.55; } 100% { transform:translate3d(26px,-26px,0) scale(1.1); opacity:0; } }
     @keyframes mistDrift { to { transform:translate3d(3%,-2%,0) scale(1.05); opacity:.75; } }
     @keyframes sunSweep { to { transform:translateX(30%); } }
-    .cell.reachable { background:linear-gradient(145deg,#1e4438,#16342b); border-color:rgba(110,231,168,.55); cursor:pointer; box-shadow:inset 0 0 12px rgba(110,231,168,.18); }
-    .cell.reachable::after { content:''; width:6px; height:6px; border-radius:50%; background:var(--good); opacity:.7; z-index:1; }
-    .cell.targetable { background:linear-gradient(145deg,#542437,#3a1b2a); border-color:var(--p2); cursor:crosshair; animation:targetPulse 1.1s ease-in-out infinite; }
-    .cell.selected { border-color:var(--gold); box-shadow:inset 0 0 0 2px var(--gold),0 0 14px rgba(255,215,106,.35); z-index:1; }
-    @keyframes targetPulse { 50% { box-shadow:inset 0 0 18px rgba(255,134,173,.45); } }
+    .cell.reachable { background:linear-gradient(145deg,#c2ffd6,#5cdb8c); border-color:#2fa865; cursor:pointer; box-shadow:inset 0 0 0 2px rgba(47,168,101,.45),0 2px 0 rgba(20,60,50,.16); }
+    .cell.reachable::after { content:''; width:7px; height:7px; border-radius:50%; background:#199654; box-shadow:0 0 0 3px rgba(255,255,255,.65); opacity:.9; z-index:1; }
+    .cell.targetable { background:linear-gradient(145deg,#ff9ab5,#e14f7d); border-color:#fff; cursor:crosshair; box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 0 16px rgba(255,93,138,.7); animation:targetPulse 1.1s ease-in-out infinite; }
+    .cell.selected { border-color:#fff8c9; box-shadow:inset 0 0 0 3px #fff8c9,0 0 18px rgba(255,215,106,.9); z-index:2; }
+    @keyframes targetPulse { 50% { box-shadow:inset 0 0 18px rgba(255,255,255,.75),0 0 20px rgba(255,93,138,.8); } }
     .unit { --hero:var(--diamond); --glow:rgba(107,217,255,.45); position:relative; z-index:2; width:88%; height:88%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
     .unit.hero-extended { --hero:var(--extended); --glow:rgba(255,179,92,.45); }
-    .unit .token { position:relative; width:78%; aspect-ratio:1; min-width:14px; border-radius:50%; display:grid; place-items:center; color:var(--hero); background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.2),transparent 55%),linear-gradient(150deg,rgba(255,255,255,.08),rgba(9,14,28,.92)); border:2px solid rgba(255,255,255,.7); box-shadow:0 0 12px var(--glow),inset 0 -3px 8px rgba(0,0,0,.35); }
-    .unit.o0 .token { border-color:var(--p1); box-shadow:0 0 0 1px rgba(89,216,255,.5),0 0 14px var(--glow); }
-    .unit.o1 .token { border-color:var(--p2); box-shadow:0 0 0 1px rgba(255,134,173,.5),0 0 14px var(--glow); }
+    .unit .token { position:relative; width:78%; aspect-ratio:1; min-width:14px; border-radius:50%; display:grid; place-items:center; color:var(--hero); background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.2),transparent 55%),linear-gradient(150deg,rgba(255,255,255,.08),rgba(9,14,28,.94)); border:2px solid #fff; box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 12px var(--glow),inset 0 -3px 8px rgba(0,0,0,.35); }
+    .unit.o0 .token { border-color:var(--p1); box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 0 1px rgba(89,216,255,.6),0 0 14px var(--glow); }
+    .unit.o1 .token { border-color:var(--p2); box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 0 1px rgba(255,134,173,.6),0 0 14px var(--glow); }
     .unit .token svg { width:96%; height:96%; }
     .unit::after { content:attr(data-tag); position:absolute; top:0; right:1px; font-size:.5rem; font-weight:800; line-height:1; padding:1px 3px; border-radius:4px; background:rgba(0,0,0,.65); border:1px solid var(--hero); color:var(--hero); }
     .unit.invincible .token { border-color:var(--gold); animation:shieldGlow 1.1s ease-in-out infinite; }
@@ -156,7 +172,7 @@
                 <div class="sun"></div>
                 <div class="ridge"></div>
                 <div class="ridge near"></div>
-                <div class="label">mundo vivo · colonias</div>
+                <div class="label">sky islands · slap battles</div>
             </div>
             <div id="board-wrap">
                 <div id="board"></div>
@@ -170,7 +186,7 @@
                 <b>extended:</b> mueve 1 casilla; ataca <b>solo a 3 casillas exactas</b> (1 y 2 no valen) y empuja 1; sin habilidad.<br>
                 <b>Daño:</b> 40 por golpe a cualquier distancia válida. No puedes atravesar ni ocupar casillas con personajes.<br>
                 <b>Invencibilidad:</b> pulsa «Salir de habilidad» en tu turno siguiente para terminar tras 1 turno; si no, termina sola a los 2.<br>
-                El mundo está vivo: río, bosque, piedras, flores, senderos y hormigueros con luces y niebla que se mueven.<br>
+                El tablero es un archipiélago flotante: pradera, magma, hielo y algodón unidos por puentes entre nubes, con portales y estrellas.<br>
                 La barra bajo cada ficha muestra la vida restante; el anillo indica el jugador.
             </div>
         </div>
@@ -255,26 +271,57 @@ function canAttack(attacker, target) {
     const dist = Math.max(Math.abs(attacker.x - target.x), Math.abs(attacker.y - target.y));
     return dist === attacker.range;
 }
+function islandAt(x, y) {
+    if (x <= 6 && y <= 6) return 'meadow';
+    if (x >= 9 && y <= 6) return 'magma';
+    if (x <= 6 && y >= 9) return 'ice';
+    return 'candy';
+}
+function isBridge(x, y) {
+    const vertical = (x === 7 || x === 8) && (y <= 2 || y >= 13);
+    const horizontal = (y === 7 || y === 8) && (COLS.includes(x) || x === 8);
+    const plaza = x >= 7 && x <= 8 && y >= 7 && y <= 8;
+    return vertical || horizontal || plaza;
+}
 function terrainAt(x, y) {
-    if ((x === 8 && (y === 0 || y === 15)) || (x === 7 && (y === 1 || y === 14))) return 'mound';
-    const river = 4.6 + Math.sin(y * 0.55) * 1.8 + Math.sin(y * 0.19 + 1.2) * 1.1;
-    const fromRiver = Math.abs(x - river);
-    if (fromRiver < 0.72) return 'water';
-    if (fromRiver < 1.35) return 'shore';
-    if (COLS.includes(x) && (y < 3 || y > 12)) return 'path';
+    const portal = (x === 3 && y === 3) || (x === 12 && y === 3)
+        || (x === 3 && y === 12) || (x === 12 && y === 12);
+    if (portal) return 'portal';
+    if (isBridge(x, y)) return 'bridge';
+    if (x === 7 || x === 8 || y === 7 || y === 8) return 'cloud';
+    const island = islandAt(x, y);
     const n = ((x * 92837111) ^ (y * 689287499) ^ 0x5bf03635) >>> 0;
     const v = n % 100;
-    if (v < 10) return 'stone';
-    if (v < 24) return 'forest';
-    if (v < 34) return 'flower';
-    return 'grass';
+    if (island === 'magma') return v < 18 ? 'obsidian' : 'magma';
+    if (island === 'ice') return v < 16 ? 'iceSpark' : 'ice';
+    if (island === 'candy') return v < 20 ? 'candyPurple' : 'candy';
+    return v < 14 ? 'meadowFlower' : v < 24 ? 'meadowStone' : 'meadow';
+}
+function isEdge(x, y) {
+    const here = terrainAt(x, y);
+    if (here === 'cloud' || here === 'bridge' || here === 'portal') return false;
+    return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || nx >= W || ny < 0 || ny >= H) return true;
+        const there = terrainAt(nx, ny);
+        return there === 'cloud' || there === 'bridge' || there === 'portal'
+            || islandAt(nx, ny) !== islandAt(x, y);
+    });
 }
 function seedWorld() {
     const fx = $('world-fx');
     if (fx.childElementCount) return;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 5; i++) {
+        const c = document.createElement('span');
+        c.className = 'cloud';
+        c.style.top = (6 + i * 19) + '%';
+        c.style.animationDuration = (18 + i * 4) + 's';
+        c.style.animationDelay = (-i * 5) + 's';
+        fx.appendChild(c);
+    }
+    for (let i = 0; i < 14; i++) {
         const p = document.createElement('span');
-        p.className = 'spore' + (i % 4 === 0 ? ' leaf' : '');
+        p.className = 'spore' + (i % 3 === 0 ? ' star' : '');
         p.style.left = (6 + (i * 37) % 88) + '%';
         p.style.top = (8 + (i * 53) % 78) + '%';
         p.style.animationDelay = (-i * 0.8) + 's';
@@ -433,7 +480,9 @@ function renderBoard() {
     for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
             const cell = document.createElement('div');
-            cell.className = 'cell terr-' + terrainAt(x, y) + ((x + y) % 2 ? ' tile-b' : ' tile-a');
+            cell.className = 'cell terr-' + terrainAt(x, y)
+                + ((x + y) % 2 ? ' tile-b' : ' tile-a')
+                + (isEdge(x, y) ? ' edge' : '');
             cell.dataset.x = x;
             cell.dataset.y = y;
             const u = unitAt(x, y);
