@@ -1,7 +1,7 @@
 # SB-fights-
 fight with sb characters
 
-Juego 1v1 local (hot-seat) en un solo `index.html`, sin dependencias. Tablero de 16×16 con casillas estilizadas, fichas con iconos SVG propios (no solo emojis), anillo de color por jugador y barra de vida.
+Juego 1v1 local (hot-seat) en un solo `index.html`, sin dependencias. Tablero de 16×16 con casillas estilizadas y fichas de **bloques tipo LEGO/Roblox**: cabeza, torso, brazos y piernas dibujados con cuadrados y rectángulos en SVG, con anillo de color por jugador y barra de vida.
 
 ## Cómo jugar
 
