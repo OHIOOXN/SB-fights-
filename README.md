@@ -1,25 +1,18 @@
 # SB-fights-
 fight with sb characters
 
-Juego 1v1 local (hot-seat) en un solo `index.html`, sin dependencias.
+Juego 1v1 local (hot-seat) en un solo `index.html`, sin dependencias. Tablero de 16×16 con casillas estilizadas, fichas con iconos SVG propios (no solo emojis), anillo de color por jugador y barra de vida.
 
 ## Cómo jugar
 
-1. **Draft:** ambos jugadores preparan **5 copias de diamond** (la única plantilla actual). Clic en la carta para añadir una copia; **Quitar una copia** o **Limpiar selección** para corregir.
-2. **Batalla:** tablero de **16×16**. Cada `diamond` tiene:
-   - ❤️ **100** de vida (mostrada como barra)
-   - ♛ movimiento de **reina de ajedrez, hasta 3 casillas**
-   - ⚔️ **40** de daño
-   - 💥 **knockback de 4 casillas** al golpear
-   - ✨ habilidad disponible **cada 2 turnos**
-3. En tu turno seleccionas **uno** de tus 5 `diamond` y puedes:
-   - moverlo como una reina hasta 3 casillas en horizontal, vertical o diagonal (sin atravesar ni ocupar casillas con personajes),
-   - atacar a un enemigo adyacente (también en diagonal) por 40 de daño y empujarlo 4 casillas, o
-   - activar su habilidad.
-4. **Knockback:** tras recibir un golpe, el objetivo es empujado 4 casillas en dirección contraria al atacante. El empuje se detiene antes si llega al borde del tablero o encuentra otro personaje. Un objetivo invencible no recibe daño ni empuje.
-5. **Habilidad:** al activarla el personaje queda **invencible entre 1 y 2 turnos** y **no puede moverse** (sí puede atacar). El botón pasa a «Salir de habilidad» a partir de tu turno siguiente: puedes pulsarlo para terminar tras 1 turno y moverte ese mismo turno. Si no lo pulsas, la habilidad termina automáticamente al acabar tu segundo turno. Desde que sales, debes esperar **2 de tus turnos** para volver a usarla; mientras tanto el botón muestra `Habilidad (2 turnos)` o `Habilidad (1 turno)`.
-6. **Barra de vida:** verde por encima del 50 %, amarilla entre 25 % y 50 %, roja por debajo del 25 %. Pasa el cursor sobre un personaje para ver sus PV exactos.
-7. Gana quien deja al otro sin personajes.
+1. **Draft:** cada jugador arma un equipo de **5 personajes** mezclando `diamond` y `extended` a voluntad. Clic en una carta para añadir una copia; **Quitar una copia** o **Limpiar selección** para corregir.
+2. **Batalla:** tablero de **16×16**. En tu turno seleccionas **uno** de tus personajes y puedes moverlo o atacar.
+3. **Ataque:** hace **40 de daño**. El alcance depende del personaje:
+   - `diamond`: distancia **1** (casillas vecinas, incluye diagonales).
+   - `extended`: **solo distancia exacta 3** en cualquier dirección (horizontal, vertical o diagonal). Las casillas a distancia 1 y 2 **no** son válidas.
+4. **Knockback:** al golpear, el objetivo es empujado en dirección contraria al atacante: **4 casillas** si ataca `diamond`, **1 casilla** si ataca `extended`. El empuje se detiene en el borde o si hay otro personaje. Un objetivo invencible no recibe daño ni empuje.
+5. **Barra de vida:** verde por encima del 50 %, amarilla entre 25 % y 50 %, roja por debajo del 25 %. El cursor sobre una ficha muestra sus PV exactos.
+6. Gana quien deja al otro sin personajes.
 
 Botones: **Activar habilidad** / **Salir de habilidad**, **Terminar turno**, **Revancha** (mismos personajes) y **Cambiar personajes** (nuevo draft).
 
@@ -27,7 +20,10 @@ Botones: **Activar habilidad** / **Salir de habilidad**, **Terminar turno**, **R
 
 | Personaje | Vida | Movimiento | Ataque | Knockback | Habilidad |
 |---|---:|---|---:|---:|---|
-| diamond 💎 | 100 | Reina, 3 casillas | 40 | 4 casillas | Invencible 1-2 turnos sin moverte, cada 2 turnos |
+| diamond | 100 | Reina, hasta 3 casillas | 40, a distancia 1 | 4 casillas | Invencible 1-2 turnos sin moverte, cada 2 turnos |
+| extended | 100 | 1 casilla en cualquier dirección | 40, solo a distancia exacta 3 | 1 casilla | Ninguna |
+
+**Habilidad de diamond:** al activarla queda invencible entre 1 y 2 turnos y no puede moverse (sí puede atacar). El botón «Salir de habilidad» aparece en su turno siguiente para terminar tras 1 turno; si no se pulsa, termina automáticamente al acabar el segundo turno. Desde que sale, espera 2 de sus turnos para volver a usarla.
 
 ## Abrir
 
