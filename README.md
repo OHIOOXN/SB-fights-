@@ -5,16 +5,17 @@ Juego 1v1 local (hot-seat) en un solo `index.html`, sin dependencias. Tablero de
 
 ## Cómo jugar
 
-1. **Draft:** cada jugador arma un equipo de **5 personajes** mezclando `diamond` y `extended` a voluntad. Clic en una carta para añadir una copia; **Quitar una copia** o **Limpiar selección** para corregir.
+1. **Draft:** cada jugador arma un equipo de **5 personajes** mezclando `diamond`, `extended` y `kraken` a voluntad. Clic en una carta para añadir una copia; **Quitar una copia** o **Limpiar selección** para corregir.
 2. **Batalla:** tablero de **16×16**. En tu turno seleccionas **uno** de tus personajes y puedes moverlo o atacar.
-3. **Ataque:** hace **40 de daño**. El alcance depende del personaje:
-   - `diamond`: distancia **1** (casillas vecinas, incluye diagonales).
-   - `extended`: **solo distancia exacta 3** en cualquier dirección (horizontal, vertical o diagonal). Las casillas a distancia 1 y 2 **no** son válidas.
-4. **Knockback:** al golpear, el objetivo es empujado en dirección contraria al atacante: **4 casillas** si ataca `diamond`, **1 casilla** si ataca `extended`. El empuje se detiene en el borde o si hay otro personaje. Un objetivo invencible no recibe daño ni empuje.
+3. **Ataque:** el daño depende del personaje. El alcance también:
+   - `diamond`: **40** de daño a distancia **1** (casillas vecinas, incluye diagonales).
+   - `extended`: **40** de daño, **solo a distancia exacta 3** en cualquier dirección (horizontal, vertical o diagonal). Las casillas a distancia 1 y 2 **no** son válidas.
+   - `kraken`: **53** de daño a distancia **1**.
+4. **Knockback:** al golpear, el objetivo es empujado en dirección contraria al atacante: **4 casillas** con `diamond` y `kraken`, **1 casilla** con `extended`. El empuje se detiene en el borde o si hay otro personaje. Un objetivo invencible no recibe daño ni empuje.
 5. **Barra de vida:** verde por encima del 50 %, amarilla entre 25 % y 50 %, roja por debajo del 25 %. El cursor sobre una ficha muestra sus PV exactos.
 6. Gana quien deja al otro sin personajes.
 
-Botones: **Activar habilidad** / **Salir de habilidad**, **Terminar turno**, **Revancha** (mismos personajes) y **Cambiar personajes** (nuevo draft).
+Botones: **Activar habilidad** / **Salir de habilidad** / **Mano del Abismo**, **Terminar turno**, **Revancha** (mismos personajes) y **Cambiar personajes** (nuevo draft).
 
 ## Personajes
 
@@ -22,8 +23,13 @@ Botones: **Activar habilidad** / **Salir de habilidad**, **Terminar turno**, **R
 |---|---:|---|---:|---:|---|
 | diamond | 100 | Reina, hasta 3 casillas | 40, a distancia 1 | 4 casillas | Invencible 1-2 turnos sin moverte, cada 2 turnos |
 | extended | 100 | 1 casilla en cualquier dirección | 40, solo a distancia exacta 3 | 1 casilla | Ninguna |
+| kraken | 120 | Reina, hasta 4 casillas | 53, a distancia 1 | 4 casillas | Mano del Abismo: golpea en radio 3, cada 2 turnos |
 
 **Habilidad de diamond:** al activarla queda invencible entre 1 y 2 turnos y no puede moverse (sí puede atacar). El botón «Salir de habilidad» aparece en su turno siguiente para terminar tras 1 turno; si no se pulsa, termina automáticamente al acabar el segundo turno. Desde que sale, espera 2 de sus turnos para volver a usarla.
+
+**Habilidad de kraken — Mano del Abismo:** al pulsarla, golpea a todos los enemigos que estén entre 1 y 3 casillas (distancia Chebyshev) con 53 de daño y 4 de knockback, y termina el turno. Luego espera 2 turnos propios. No se puede usar si ya estás resolviendo un ataque.
+
+**Stats de kraken calculadas desde Slap Battles:** la wiki indica `power 53`, `speed 17` y `ability_cooldown 10 s` (5 s al aparecer). Daño = `53 × 1 = 53`. Movimiento = `floor(17 / 4) = 4` casillas. Cooldown = `floor(10 / 4) = 2` turnos propios. Vida = **120** (dato dado). El knockback de 4 casillas y el efecto en radio 3 son una convención del tablero, no un dato de la wiki.
 
 ## Abrir
 

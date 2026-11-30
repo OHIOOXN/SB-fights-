@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SB-fights-</title>
 <style>
-    :root { --line:#334066; --text:#eef1ff; --muted:#aab6da; --p1:#59d8ff; --p2:#ff86ad; --gold:#ffd76a; --good:#6ee7a8; --danger:#ff6b6b; --diamond:#6bd9ff; --extended:#ffb35c; }
+    :root { --line:#334066; --text:#eef1ff; --muted:#aab6da; --p1:#59d8ff; --p2:#ff86ad; --gold:#ffd76a; --good:#6ee7a8; --danger:#ff6b6b; --diamond:#6bd9ff; --extended:#ffb35c; --kraken:#5ce0d0; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; padding:18px; background:radial-gradient(circle at 50% -10%,#27355f 0%,#10162b 45%,#080b16 100%); }
     body::before { content:''; position:fixed; inset:0; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px); background-size:44px 44px; -webkit-mask-image:radial-gradient(circle at 50% 20%,#000,transparent 80%); mask-image:radial-gradient(circle at 50% 20%,#000,transparent 80%); }
@@ -29,6 +29,7 @@
     .hero::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,var(--hero),transparent); opacity:.85; }
     .hero::after { content:''; position:absolute; width:130px; height:130px; right:-45px; top:-45px; border-radius:50%; background:radial-gradient(circle,var(--hero),transparent 70%); opacity:.12; pointer-events:none; }
     .hero.hero-extended { --hero:var(--extended); --glow:rgba(255,179,92,.4); }
+    .hero.hero-kraken { --hero:var(--kraken); --glow:rgba(92,224,208,.4); }
     .hero:hover:not(:disabled) { border-color:var(--hero); transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,.35); }
     .hero:disabled { opacity:.48; cursor:not-allowed; }
     .hero.picked { border-color:var(--good); box-shadow:inset 0 0 0 1px var(--good),0 0 18px rgba(110,231,168,.15); }
@@ -47,6 +48,7 @@
     .chip svg { width:13px; height:13px; }
     .chip[data-hero="diamond"] svg { color:var(--diamond); }
     .chip[data-hero="extended"] svg { color:var(--extended); }
+    .chip[data-hero="kraken"] svg { color:var(--kraken); }
     .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     #topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
     #turn-info { font-size:1.05rem; font-weight:700; }
@@ -115,6 +117,7 @@
     @keyframes targetPulse { 50% { box-shadow:inset 0 0 18px rgba(255,255,255,.75),0 0 20px rgba(255,93,138,.8); } }
     .unit { --hero:var(--diamond); --glow:rgba(107,217,255,.45); position:relative; z-index:2; width:88%; height:88%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
     .unit.hero-extended { --hero:var(--extended); --glow:rgba(255,179,92,.45); }
+    .unit.hero-kraken { --hero:var(--kraken); --glow:rgba(92,224,208,.45); }
     .unit .token { position:relative; width:78%; aspect-ratio:1; min-width:14px; border-radius:50%; display:grid; place-items:center; color:var(--hero); background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.2),transparent 55%),linear-gradient(150deg,rgba(255,255,255,.08),rgba(9,14,28,.94)); border:2px solid #fff; box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 12px var(--glow),inset 0 -3px 8px rgba(0,0,0,.35); }
     .unit.o0 .token { border-color:var(--p1); box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 0 1px rgba(89,216,255,.6),0 0 14px var(--glow); }
     .unit.o1 .token { border-color:var(--p2); box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 0 1px rgba(255,134,173,.6),0 0 14px var(--glow); }
@@ -141,7 +144,7 @@
     <div class="card">
         <div class="kicker">arena local · 1v1</div>
         <h1>SB-fights-</h1>
-        <p>1v1 local en tablero de <b>16×16</b>. Cada jugador arma un equipo de <b>5 personajes</b> entre <b>diamond</b> y <b>extended</b>. diamond se mueve como reina hasta 3 casillas, hace 40 de daño, empuja 4 y tiene habilidad invencible. extended mueve 1 casilla, ataca solo a distancia exacta 3 en cualquier dirección, empuja 1 y no tiene habilidad. Ambos tienen 100 de vida. Ganas cuando el otro se queda sin personajes.</p>
+        <p>1v1 local en tablero de <b>16×16</b>. Cada jugador arma un equipo de <b>5 personajes</b> entre <b>diamond</b>, <b>extended</b> y <b>kraken</b>. diamond: reina hasta 3 casillas, 40 de daño, empuja 4 e invencibilidad. extended: 1 casilla, 40 de daño solo a distancia 3, empuja 1 y sin habilidad. kraken: 120 de vida, reina hasta 4 casillas, 53 de daño, empuja 4 y «Mano del Abismo» cada 2 turnos. Ganas cuando el otro se queda sin personajes.</p>
         <h2 id="pick-title">Jugador 1: 0/5 personajes</h2>
         <div class="roster" id="roster"></div>
         <div class="picks">
@@ -184,8 +187,9 @@
             <div class="small">
                 <b>diamond:</b> reina hasta 3 casillas; ataca a 1 casilla y empuja 4; habilidad cada 2 turnos.<br>
                 <b>extended:</b> mueve 1 casilla; ataca <b>solo a 3 casillas exactas</b> (1 y 2 no valen) y empuja 1; sin habilidad.<br>
-                <b>Daño:</b> 40 por golpe a cualquier distancia válida. No puedes atravesar ni ocupar casillas con personajes.<br>
-                <b>Invencibilidad:</b> pulsa «Salir de habilidad» en tu turno siguiente para terminar tras 1 turno; si no, termina sola a los 2.<br>
+                <b>kraken:</b> reina hasta 4 casillas; ataca a 1 casilla y empuja 4; «Mano del Abismo» golpea en radio 3 cada 2 turnos.<br>
+                <b>Daño:</b> 40 con diamond/extended y 53 con kraken. No puedes atravesar ni ocupar casillas con personajes.<br>
+                <b>Habilidades:</b> diamond es invencible 1-2 turnos («Salir de habilidad» en tu turno siguiente para acabar antes); kraken lanza el tentáculo y entra en enfriamiento.<br>
                 El tablero es un archipiélago flotante: pradera, magma, hielo y algodón unidos por puentes entre nubes, con portales y estrellas.<br>
                 La barra bajo cada ficha muestra la vida restante; el anillo indica el jugador.
             </div>
@@ -213,9 +217,11 @@ const KNOCKBACK = 4;
 const SKILL_COOLDOWN = 2;
 const MAX_SKILL_TURNS = 2;
 const PICK_COUNT = 5;
+const TENTACLE_RANGE = 3;
 const ROSTER = [
-    { id:'diamond',  name:'diamond',  role:'asalto', tag:'D', hp:100, move:3, atk:DAMAGE, knockback:KNOCKBACK, range:1, hasSkill:true },
-    { id:'extended', name:'extended', role:'rango 3', tag:'E', hp:100, move:1, atk:DAMAGE, knockback:1, range:3, hasSkill:false }
+    { id:'diamond',  name:'diamond',  role:'asalto', tag:'D', hp:100, move:3, atk:DAMAGE, knockback:KNOCKBACK, range:1, hasSkill:true, skillType:'shield' },
+    { id:'extended', name:'extended', role:'rango 3', tag:'E', hp:100, move:1, atk:DAMAGE, knockback:1, range:3, hasSkill:false, skillType:null },
+    { id:'kraken',   name:'kraken',   role:'abismo',  tag:'K', hp:120, move:4, atk:53, knockback:4, range:1, hasSkill:true, skillType:'tentacle' }
 ];
 const W = 16, H = 16;
 const COLS = [1, 4, 7, 10, 13];
@@ -236,6 +242,30 @@ const heroById = id => ROSTER.find(h => h.id === id);
 const other = p => p === 0 ? 1 : 0;
 const key = (x, y) => x + ',' + y;
 function heroIcon(id) {
+    if (id === 'kraken') {
+        return '<svg viewBox="0 0 32 32" aria-hidden="true">'
+            + '<g shape-rendering="crispEdges">'
+            + '<rect x="13" y="1" width="3" height="2" fill="currentColor"/>'
+            + '<rect x="18" y="1" width="3" height="2" fill="currentColor"/>'
+            + '<rect x="11" y="3" width="10" height="9" fill="currentColor" stroke="#0b1020" stroke-opacity=".55" stroke-width=".7"/>'
+            + '<rect x="13" y="7" width="2" height="2" fill="#0b1020"/>'
+            + '<rect x="18" y="7" width="2" height="2" fill="#0b1020"/>'
+            + '<rect x="15" y="10" width="3" height="1" fill="#0b1020" fill-opacity=".65"/>'
+            + '<rect x="11" y="13" width="10" height="9" fill="currentColor"/>'
+            + '<rect x="14" y="15" width="4" height="4" fill="#ff8fc7" fill-opacity=".85"/>'
+            + '<rect x="15" y="17" width="2" height="3" fill="#ff8fc7"/>'
+            + '<rect x="3" y="14" width="7" height="3" fill="#ff8fc7"/>'
+            + '<rect x="1" y="17" width="6" height="3" fill="#ff8fc7"/>'
+            + '<rect x="5" y="20" width="4" height="2" fill="#ff8fc7"/>'
+            + '<rect x="22" y="14" width="7" height="3" fill="#ff8fc7"/>'
+            + '<rect x="25" y="17" width="6" height="3" fill="#ff8fc7"/>'
+            + '<rect x="23" y="20" width="4" height="2" fill="#ff8fc7"/>'
+            + '<rect x="11" y="22" width="4" height="7" fill="currentColor" fill-opacity=".85"/>'
+            + '<rect x="17" y="22" width="4" height="7" fill="currentColor" fill-opacity=".85"/>'
+            + '<rect x="10" y="28" width="5" height="2" fill="#0b1020" fill-opacity=".6"/>'
+            + '<rect x="17" y="28" width="5" height="2" fill="#0b1020" fill-opacity=".6"/>'
+            + '</g></svg>';
+    }
     const torso = id === 'extended'
         ? '<rect x="13" y="13" width="6" height="9" fill="currentColor"/>'
             + '<rect x="5" y="14" width="7" height="6" fill="currentColor" fill-opacity=".8"/>'
@@ -354,9 +384,11 @@ function renderRoster() {
             + '<span class="pill">DAÑO ' + h.atk + '</span>'
             + '<span class="pill">KB ' + h.knockback + '</span>'
             + '</div>'
-            + '<div class="stats">' + (h.hasSkill
-                ? 'Invencible 1-' + MAX_SKILL_TURNS + ' turnos / cada ' + SKILL_COOLDOWN
-                : 'Sin habilidad · ataca a ' + h.range + ' casillas exactas') + '</div>'
+            + '<div class="stats">' + (h.skillType === 'tentacle'
+                ? 'Mano del Abismo: radio ' + TENTACLE_RANGE + ' / cada ' + SKILL_COOLDOWN + ' turnos'
+                : h.hasSkill
+                    ? 'Invencible 1-' + MAX_SKILL_TURNS + ' turnos / cada ' + SKILL_COOLDOWN
+                    : 'Sin habilidad · ataca a ' + h.range + ' casillas exactas') + '</div>'
             + '<div class="stats">' + (btn.disabled ? 'Equipo completo' : 'Clic: añadir copia') + '</div>';
         box.appendChild(btn);
     }
@@ -417,7 +449,7 @@ function startBattle() {
                 id: nextId++, owner: p, hero: id, name: h.name + ' ' + prior,
                 x: COLS[i], y: p === 0 ? H - 1 : 0,
                 hp: h.hp, maxHp: h.hp, move: h.move, atk: h.atk,
-                range: h.range, knockback: h.knockback, hasSkill: h.hasSkill,
+                range: h.range, knockback: h.knockback, hasSkill: h.hasSkill, skillType: h.skillType,
                 skillActive: false, skillTurn: 0, skillCd: 0
             });
         });
@@ -465,6 +497,33 @@ function knockback(attacker, target) {
     }
     if (moved) addLog(nameOf(target) + ' es empujado ' + moved + (moved === 1 ? ' casilla.' : ' casillas.'));
 }
+function tentacleStrike(unit) {
+    const victims = state.units.filter(u => {
+        if (u.owner === unit.owner) return false;
+        const dist = Math.max(Math.abs(unit.x - u.x), Math.abs(unit.y - u.y));
+        return dist >= 1 && dist <= TENTACLE_RANGE;
+    });
+    addLog(nameOf(unit) + ' usa Mano del Abismo.');
+    victims.forEach(t => {
+        if (!state.units.some(x => x.id === t.id)) return;
+        if (t.skillActive) {
+            addLog(nameOf(t) + ' es invencible y no recibe el golpe.');
+            return;
+        }
+        t.hp -= unit.atk;
+        addLog(nameOf(unit) + ' golpea a ' + nameOf(t) + ' (-' + unit.atk + ').');
+        if (t.hp <= 0) {
+            state.units = state.units.filter(x => x.id !== t.id);
+            addLog(nameOf(t) + ' queda fuera.');
+        } else {
+            knockback(unit, t);
+        }
+    });
+    unit.skillCd = SKILL_COOLDOWN;
+    state.selected = null;
+    if (checkWinner()) return;
+    finishTurn();
+}
 function renderBoard() {
     const board = $('board');
     board.innerHTML = '';
@@ -509,7 +568,10 @@ function renderBoard() {
     let phaseText = ' — elige un personaje';
     if (state.awaitingAttack) phaseText = ' — elige un objetivo a distancia ' + (sel ? sel.range : 1);
     else if (sel && sel.skillActive) phaseText = ' — invencible, no puedes moverte (turno ' + (sel.skillTurn + 1) + '/' + MAX_SKILL_TURNS + ')';
-    else if (sel) phaseText = ' — mueve a ' + sel.name + (sel.hasSkill ? ', ataca o usa su habilidad' : ' o ataca a ' + sel.range + ' casillas');
+    else if (sel) phaseText = ' — mueve a ' + sel.name
+        + (sel.skillType === 'tentacle' ? ', ataca o usa Mano del Abismo'
+            : sel.hasSkill ? ', ataca o usa su habilidad'
+                : ' o ataca a ' + sel.range + ' casillas');
     $('turn-info').innerHTML = 'Turno: <span class="' + cls + '">' + name + '</span>' + phaseText;
     renderSkillButton();
 }
@@ -519,7 +581,11 @@ function renderSkillButton() {
     let label = 'Habilidad';
     let disabled = true;
     const own = sel && sel.owner === state.current && !state.winner;
-    if (own && !sel.hasSkill) {
+    if (own && sel.skillType === 'tentacle') {
+        label = 'Mano del Abismo' + (sel.skillCd > 0
+            ? ' (' + sel.skillCd + (sel.skillCd === 1 ? ' turno)' : ' turnos)') : '');
+        disabled = sel.skillCd > 0 || state.awaitingAttack !== null;
+    } else if (own && !sel.hasSkill) {
         label = 'Sin habilidad';
     } else if (own && sel.skillActive) {
         if (sel.skillTurn >= 1) {
@@ -588,8 +654,8 @@ function doAttack(attacker, target) {
         finishTurn();
         return;
     }
-    target.hp -= DAMAGE;
-    addLog(nameOf(attacker) + ' ataca a ' + nameOf(target) + ' (-' + DAMAGE + ').');
+    target.hp -= attacker.atk;
+    addLog(nameOf(attacker) + ' ataca a ' + nameOf(target) + ' (-' + attacker.atk + ').');
     if (target.hp <= 0) {
         state.units = state.units.filter(u => u.id !== target.id);
         addLog(nameOf(target) + ' queda fuera.');
@@ -645,6 +711,11 @@ function toggleSkill() {
     if (state.winner || state.awaitingAttack) return;
     const sel = getSelected();
     if (!sel || !sel.hasSkill || sel.owner !== state.current) return;
+    if (sel.skillType === 'tentacle') {
+        if (sel.skillCd > 0) return;
+        tentacleStrike(sel);
+        return;
+    }
     if (sel.skillActive) {
         if (sel.skillTurn < 1) return;
         endSkill(sel);
