@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SB-fights-</title>
 <style>
-    :root { --line:#334066; --text:#eef1ff; --muted:#aab6da; --p1:#59d8ff; --p2:#ff86ad; --gold:#ffd76a; --good:#6ee7a8; --danger:#ff6b6b; --diamond:#6bd9ff; --extended:#ffb35c; --kraken:#5ce0d0; }
+    :root { --line:#334066; --text:#eef1ff; --muted:#aab6da; --p1:#59d8ff; --p2:#ff86ad; --gold:#ffd76a; --good:#6ee7a8; --danger:#ff6b6b; --diamond:#6bd9ff; --extended:#ffb35c; --kraken:#5ce0d0; --tinkerer:#c6f25e; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; padding:18px; background:radial-gradient(circle at 50% -10%,#27355f 0%,#10162b 45%,#080b16 100%); }
     body::before { content:''; position:fixed; inset:0; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px); background-size:44px 44px; -webkit-mask-image:radial-gradient(circle at 50% 20%,#000,transparent 80%); mask-image:radial-gradient(circle at 50% 20%,#000,transparent 80%); }
@@ -30,6 +30,7 @@
     .hero::after { content:''; position:absolute; width:130px; height:130px; right:-45px; top:-45px; border-radius:50%; background:radial-gradient(circle,var(--hero),transparent 70%); opacity:.12; pointer-events:none; }
     .hero.hero-extended { --hero:var(--extended); --glow:rgba(255,179,92,.4); }
     .hero.hero-kraken { --hero:var(--kraken); --glow:rgba(92,224,208,.4); }
+    .hero.hero-tinkerer { --hero:var(--tinkerer); --glow:rgba(198,242,94,.4); }
     .hero:hover:not(:disabled) { border-color:var(--hero); transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,.35); }
     .hero:disabled { opacity:.48; cursor:not-allowed; }
     .hero.picked { border-color:var(--good); box-shadow:inset 0 0 0 1px var(--good),0 0 18px rgba(110,231,168,.15); }
@@ -49,6 +50,7 @@
     .chip[data-hero="diamond"] svg { color:var(--diamond); }
     .chip[data-hero="extended"] svg { color:var(--extended); }
     .chip[data-hero="kraken"] svg { color:var(--kraken); }
+    .chip[data-hero="tinkerer"] svg { color:var(--tinkerer); }
     .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     #topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
     #turn-info { font-size:1.05rem; font-weight:700; }
@@ -117,9 +119,13 @@
     @keyframes targetPulse { 50% { box-shadow:inset 0 0 18px rgba(255,255,255,.75),0 0 20px rgba(255,93,138,.8); } }
     .tentacle-mark { position:absolute; inset:8%; z-index:1; pointer-events:none; border:2px solid var(--kraken); border-radius:7px; background:radial-gradient(circle at 50% 50%,rgba(92,224,208,.28),transparent 70%); box-shadow:0 0 14px rgba(92,224,208,.85),inset 0 0 10px rgba(92,224,208,.35); animation:tentaclePulse 1.4s ease-in-out infinite; }
     @keyframes tentaclePulse { 50% { opacity:.6; transform:scale(.94); } }
+    .bot-mark { position:absolute; inset:20%; z-index:1; pointer-events:none; color:var(--tinkerer); border:2px solid var(--tinkerer); border-radius:50%; background:radial-gradient(circle,rgba(198,242,94,.3),transparent 72%); box-shadow:0 0 12px rgba(198,242,94,.85),inset 0 0 8px rgba(198,242,94,.4); animation:botPulse 1s ease-in-out infinite; }
+    .bot-mark svg { width:100%; height:100%; display:block; }
+    @keyframes botPulse { 50% { opacity:.55; transform:scale(.88) rotate(6deg); } }
     .unit { --hero:var(--diamond); --glow:rgba(107,217,255,.45); position:relative; z-index:2; width:88%; height:88%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
     .unit.hero-extended { --hero:var(--extended); --glow:rgba(255,179,92,.45); }
     .unit.hero-kraken { --hero:var(--kraken); --glow:rgba(92,224,208,.45); }
+    .unit.hero-tinkerer { --hero:var(--tinkerer); --glow:rgba(198,242,94,.45); }
     .unit .token { position:relative; width:78%; aspect-ratio:1; min-width:14px; border-radius:50%; display:grid; place-items:center; color:var(--hero); background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.2),transparent 55%),linear-gradient(150deg,rgba(255,255,255,.08),rgba(9,14,28,.94)); border:2px solid #fff; box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 12px var(--glow),inset 0 -3px 8px rgba(0,0,0,.35); }
     .unit.o0 .token { border-color:var(--p1); box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 0 1px rgba(89,216,255,.6),0 0 14px var(--glow); }
     .unit.o1 .token { border-color:var(--p2); box-shadow:0 3px 0 rgba(0,0,0,.22),0 0 0 1px rgba(255,134,173,.6),0 0 14px var(--glow); }
@@ -146,7 +152,7 @@
     <div class="card">
         <div class="kicker">arena local · 1v1</div>
         <h1>SB-fights-</h1>
-        <p>1v1 local en tablero de <b>16×16</b>. Cada jugador arma un equipo de <b>5 personajes</b> entre <b>diamond</b>, <b>extended</b> y <b>kraken</b>. diamond: reina hasta 3 casillas, 40 de daño, empuja 4 e invencibilidad. extended: 1 casilla, 40 de daño solo a distancia 3, empuja 1 y sin habilidad. kraken: 120 de vida, reina hasta 4 casillas, 53 de daño, empuja 4 e invoca un tentáculo 3×2 al frente cada 2 turnos. Selecciona tu personaje y pulsa <b>E</b> para su primera habilidad o <b>R</b> para la segunda si tiene dos. Ganas cuando el otro se queda sin personajes.</p>
+        <p>1v1 local en tablero de <b>16×16</b>. Cada jugador arma un equipo de <b>5 personajes</b> entre <b>diamond</b>, <b>extended</b>, <b>kraken</b> y <b>tinkerer</b>. diamond: reina hasta 3 casillas, 40 de daño, empuja 4 e invencibilidad. extended: 1 casilla, 40 de daño solo a distancia 3, empuja 1 y sin habilidad. kraken: 120 de vida, reina hasta 4 casillas, 53 de daño, empuja 4 e invoca un tentáculo 3×2 al frente cada 2 turnos. tinkerer: reina hasta 4 casillas, 54 de daño, empuja 4 y despliega 3 Frenzy Bots cada 3 turnos. Selecciona tu personaje y pulsa <b>E</b> para su primera habilidad o <b>R</b> para la segunda si tiene dos. Ganas cuando el otro se queda sin personajes.</p>
         <h2 id="pick-title">Jugador 1: 0/5 personajes</h2>
         <div class="roster" id="roster"></div>
         <div class="picks">
@@ -191,8 +197,9 @@
                 <b>diamond:</b> reina hasta 3 casillas; ataca a 1 casilla y empuja 4; habilidad cada 2 turnos.<br>
                 <b>extended:</b> mueve 1 casilla; ataca <b>solo a 3 casillas exactas</b> (1 y 2 no valen) y empuja 1; sin habilidad.<br>
                 <b>kraken:</b> reina hasta 4 casillas; ataca a 1 casilla y empuja 4; invoca un tentáculo en un área <b>3×2</b> frente a él (según su última dirección) cada 2 turnos.<br>
-                <b>Daño:</b> 40 con diamond/extended y 53 con kraken. No puedes atravesar ni ocupar casillas con personajes.<br>
-                <b>Habilidades:</b> con un personaje seleccionado, <b>E</b> activa su primera habilidad y <b>R</b> la segunda si tiene dos. diamond es invencible 1-2 turnos; kraken golpea el área del tentáculo y entra en enfriamiento.<br>
+                <b>tinkerer:</b> reina hasta 4 casillas; ataca a 1 casilla y empuja 4; despliega <b>3 Frenzy Bots</b> en línea recta hasta 4 casillas cada 3 turnos.<br>
+                <b>Daño:</b> 40 con diamond/extended, 53 con kraken y 54 con tinkerer. No puedes atravesar ni ocupar casillas con personajes.<br>
+                <b>Habilidades:</b> con un personaje seleccionado, <b>E</b> activa su primera habilidad y <b>R</b> la segunda si tiene dos. diamond es invencible 1-2 turnos; kraken golpea el área del tentáculo; tinkerer lanza un bot por carril y entra en enfriamiento.<br>
                 El tablero es un archipiélago flotante: pradera, magma, hielo y algodón unidos por puentes entre nubes, con portales y estrellas.<br>
                 La barra bajo cada ficha muestra la vida restante; el anillo indica el jugador.
             </div>
@@ -227,7 +234,9 @@ const ROSTER = [
     { id:'extended', name:'extended', role:'rango 3', tag:'E', hp:100, move:1, atk:DAMAGE, knockback:1, range:3,
       abilities:[] },
     { id:'kraken',   name:'kraken',   role:'abismo',  tag:'K', hp:120, move:4, atk:53, knockback:4, range:1,
-      abilities:[{ key:'E', name:'Mano del Abismo', type:'tentacle', cooldown:SKILL_COOLDOWN, area:TENTACLE_AREA }] }
+      abilities:[{ key:'E', name:'Mano del Abismo', type:'tentacle', cooldown:SKILL_COOLDOWN, area:TENTACLE_AREA }] },
+    { id:'tinkerer', name:'tinkerer', role:'ingenio', tag:'T', hp:100, move:4, atk:54, knockback:4, range:1,
+      abilities:[{ key:'E', name:'Frenzy Bot', type:'bots', cooldown:3, lanes:3, range:4 }] }
 ];
 const W = 16, H = 16;
 const COLS = [1, 4, 7, 10, 13];
@@ -240,6 +249,7 @@ const state = {
     selected: null,
     awaitingAttack: null,
     tentacleZone: new Set(),
+    botZone: new Set(),
     log: [],
     winner: null
 };
@@ -248,7 +258,47 @@ const $ = id => document.getElementById(id);
 const heroById = id => ROSTER.find(h => h.id === id);
 const other = p => p === 0 ? 1 : 0;
 const key = (x, y) => x + ',' + y;
+function botIcon() {
+    return '<svg viewBox="0 0 16 16" aria-hidden="true">'
+        + '<g shape-rendering="crispEdges">'
+        + '<rect x="7" y="1" width="2" height="2" fill="currentColor"/>'
+        + '<rect x="4" y="3" width="8" height="6" fill="currentColor"/>'
+        + '<rect x="5" y="5" width="2" height="2" fill="#0b1020"/>'
+        + '<rect x="9" y="5" width="2" height="2" fill="#0b1020"/>'
+        + '<rect x="6" y="8" width="4" height="1" fill="#0b1020" fill-opacity=".6"/>'
+        + '<rect x="5" y="9" width="6" height="3" fill="currentColor"/>'
+        + '<rect x="3" y="10" width="2" height="2" fill="currentColor"/>'
+        + '<rect x="11" y="10" width="2" height="2" fill="currentColor"/>'
+        + '<rect x="4" y="12" width="3" height="2" fill="#0b1020" fill-opacity=".65"/>'
+        + '<rect x="9" y="12" width="3" height="2" fill="#0b1020" fill-opacity=".65"/>'
+        + '</g></svg>';
+}
 function heroIcon(id) {
+    if (id === 'tinkerer') {
+        return '<svg viewBox="0 0 32 32" aria-hidden="true">'
+            + '<g shape-rendering="crispEdges">'
+            + '<rect x="14" y="1" width="2" height="3" fill="currentColor"/>'
+            + '<rect x="12" y="0" width="6" height="2" fill="#d7dce8" fill-opacity=".8"/>'
+            + '<rect x="11" y="4" width="10" height="9" fill="currentColor" stroke="#0b1020" stroke-opacity=".55" stroke-width=".7"/>'
+            + '<rect x="12" y="6" width="8" height="3" fill="#0b1020" fill-opacity=".7"/>'
+            + '<rect x="13" y="7" width="2" height="2" fill="#c6f25e"/>'
+            + '<rect x="17" y="7" width="2" height="2" fill="#c6f25e"/>'
+            + '<rect x="15" y="11" width="3" height="1" fill="#0b1020" fill-opacity=".65"/>'
+            + '<rect x="10" y="13" width="12" height="9" fill="currentColor"/>'
+            + '<rect x="13" y="15" width="6" height="3" fill="#0b1020" fill-opacity=".55"/>'
+            + '<rect x="15" y="16" width="2" height="2" fill="#c6f25e"/>'
+            + '<rect x="5" y="14" width="5" height="6" fill="currentColor" fill-opacity=".85"/>'
+            + '<rect x="22" y="14" width="5" height="6" fill="currentColor" fill-opacity=".85"/>'
+            + '<rect x="26" y="14" width="2" height="10" fill="#d7dce8"/>'
+            + '<rect x="24" y="12" width="6" height="2" fill="#d7dce8"/>'
+            + '<rect x="24" y="14" width="2" height="3" fill="#d7dce8"/>'
+            + '<rect x="28" y="14" width="2" height="3" fill="#d7dce8"/>'
+            + '<rect x="11" y="22" width="4" height="8" fill="currentColor" fill-opacity=".85"/>'
+            + '<rect x="17" y="22" width="4" height="8" fill="currentColor" fill-opacity=".85"/>'
+            + '<rect x="10" y="29" width="5" height="2" fill="#0b1020" fill-opacity=".65"/>'
+            + '<rect x="17" y="29" width="5" height="2" fill="#0b1020" fill-opacity=".65"/>'
+            + '</g></svg>';
+    }
     if (id === 'kraken') {
         return '<svg viewBox="0 0 32 32" aria-hidden="true">'
             + '<g shape-rendering="crispEdges">'
@@ -387,7 +437,9 @@ function renderRoster() {
                 ? 'invencible 1-' + MAX_SKILL_TURNS + ' turnos / cada ' + a.cooldown
                 : a.type === 'tentacle'
                     ? 'tentáculo ' + a.area[0] + 'x' + a.area[1] + ' / cada ' + a.cooldown
-                    : a.name)).join(' · ')
+                    : a.type === 'bots'
+                        ? 'Frenzy Bot: ' + a.lanes + ' bots rectos, ' + a.range + ' casillas / cada ' + a.cooldown
+                        : a.name)).join(' · ')
             : 'Sin habilidad · ataca a ' + h.range + ' casillas exactas';
         btn.innerHTML = '<div class="face">' + heroIcon(h.id) + '</div>'
             + '<div class="role">' + h.role + '</div>'
@@ -449,6 +501,7 @@ function startBattle() {
     state.selected = null;
     state.awaitingAttack = null;
     state.tentacleZone = new Set();
+    state.botZone = new Set();
     state.winner = null;
     state.log = [];
     let nextId = 1;
@@ -502,6 +555,25 @@ function tentacleAreaCells(u, ability) {
         }
     }
     return cells;
+}
+function botLanes(u, ability) {
+    const [fx, fy] = facingVector(u);
+    const px = -fy, py = fx;
+    const lanes = ability.lanes || 3;
+    const reach = ability.range || u.move;
+    const half = Math.floor(lanes / 2);
+    const out = [];
+    for (let lane = -half; lane <= half; lane++) {
+        const cells = [];
+        for (let d = 1; d <= reach; d++) {
+            const x = u.x + fx * d + px * lane;
+            const y = u.y + fy * d + py * lane;
+            if (x < 0 || x >= W || y < 0 || y >= H) break;
+            cells.push([x, y]);
+        }
+        out.push(cells);
+    }
+    return out;
 }
 function addLog(text) {
     state.log.unshift(text);
@@ -564,6 +636,45 @@ function tentacleStrike(unit, ability) {
     if (checkWinner()) return;
     finishTurn();
 }
+function frenzyBots(unit, ability) {
+    const lanes = botLanes(unit, ability);
+    const marks = [];
+    const victims = [];
+    lanes.forEach(lane => {
+        let impact = null;
+        for (const [x, y] of lane) {
+            const t = unitAt(x, y);
+            if (t && t.owner !== unit.owner) {
+                impact = [x, y];
+                victims.push({ target: t });
+                break;
+            }
+        }
+        marks.push(impact || lane[0]);
+    });
+    state.botZone = new Set(marks.filter(Boolean).map(([x, y]) => key(x, y)));
+    addLog(nameOf(unit) + ' despliega ' + ability.lanes + ' Frenzy Bots hacia el ' + facingName(unit) + '.');
+    if (!victims.length) addLog('Los bots no encuentran objetivo.');
+    victims.forEach(({ target }) => {
+        if (!state.units.some(u => u.id === target.id)) return;
+        if (isInvincible(target)) {
+            addLog(nameOf(target) + ' es invencible y los bots no le hacen daño.');
+            return;
+        }
+        target.hp -= unit.atk;
+        addLog(nameOf(unit) + ' alcanza a ' + nameOf(target) + ' con un bot (-' + unit.atk + ').');
+        if (target.hp <= 0) {
+            state.units = state.units.filter(u => u.id !== target.id);
+            addLog(nameOf(target) + ' queda fuera.');
+        } else {
+            knockback(unit, target);
+        }
+    });
+    ability.cd = ability.cooldown;
+    state.selected = null;
+    if (checkWinner()) return;
+    finishTurn();
+}
 function renderBoard() {
     const board = $('board');
     board.innerHTML = '';
@@ -587,6 +698,12 @@ function renderBoard() {
             if (state.tentacleZone.has(key(x, y))) {
                 const mark = document.createElement('span');
                 mark.className = 'tentacle-mark';
+                cell.appendChild(mark);
+            }
+            if (state.botZone.has(key(x, y))) {
+                const mark = document.createElement('span');
+                mark.className = 'bot-mark';
+                mark.innerHTML = botIcon();
                 cell.appendChild(mark);
             }
             const u = unitAt(x, y);
@@ -656,8 +773,9 @@ function renderSkillButton() {
 }
 function onCellClick(x, y) {
     if (state.winner) return;
-    if (state.tentacleZone.size) {
+    if (state.tentacleZone.size || state.botZone.size) {
         state.tentacleZone = new Set();
+        state.botZone = new Set();
         renderBoard();
     }
     const clicked = unitAt(x, y);
@@ -764,6 +882,7 @@ function finishTurn() {
 function endTurn() {
     if (state.winner) return;
     state.tentacleZone = new Set();
+    state.botZone = new Set();
     state.selected = null;
     state.awaitingAttack = null;
     finishTurn();
@@ -776,6 +895,10 @@ function useAbility(slot) {
     if (!a || a.cd > 0) return;
     if (a.type === 'tentacle') {
         tentacleStrike(sel, a);
+        return;
+    }
+    if (a.type === 'bots') {
+        frenzyBots(sel, a);
         return;
     }
     if (a.type === 'shield') {
